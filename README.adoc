@@ -59,3 +59,24 @@ update-alternatives: using /usr/lib/jvm/java-11-openjdk-amd64/bin/java to provid
 ----
 apt -y install openjdk-17-jdk
 ----
+
+==== Ubuntu 26.04 LTS
+
+. Install BellSoft Java 17 on Ubuntu 26.04 LTS
++
+[source,shell]
+----
+curl -sS https://download.bell-sw.com/pki/GPG-KEY-bellsoft |\
+  gpg --dearmor | sudo tee /etc/apt/keyrings/bellsoft.gpg > /dev/null
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/bellsoft.gpg] https://apt.bell-sw.com/ stable main" |\
+  sudo tee /etc/apt/sources.list.d/bellsoft.list
+sudo apt update
+sudo apt install bellsoft-java17
+----
+
+. Install Maven on Ubuntu 26.04 LTS
++
+[source,shell]
+----
+sudo apt install maven -y
+----
